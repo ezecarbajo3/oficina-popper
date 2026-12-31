@@ -37,7 +37,7 @@ function sitio(p,d){if(d.t==='mesa'||d.id==='zzz')return{x:p.dx,z:-4.52,r:0,ac:[
 const TAM=1.14; // escala de los personajes
 const LIBRE={t:'accion',id:'zzz',k:0};
 GENTE.forEach((p,i)=>{p.i=i;p.cola=[];p.g.scale.setScalar(TAM);p.fase=i*2.3;p.v={};
- const tag=p.tag=document.createElement('button');tag.className='tag';tag.setAttribute('aria-label','Acercarse a '+p.nombre);tag.append(Object.assign(document.createElement('b'),{innerHTML:p.nombre+' <i>('+p.rol+')</i>'}),p.tagT=document.createElement('span'));document.body.append(tag);tag.onclick=()=>seguir(i);coloca(p,LIBRE)});
+ const tag=p.tag=document.createElement('button');tag.className='tag';tag.setAttribute('aria-label','Acercarse a '+p.nombre);tag.append(Object.assign(document.createElement('b'),{innerHTML:p.nombre+' <i>('+p.rol+')</i>'}),p.tagT=document.createElement('span'));document.body.append(tag);tag.onclick=()=>seguir(i);const f=p.fila=document.createElement('button');f.append(tag.firstChild.cloneNode(true),p.filaT=document.createElement('span'));f.onclick=()=>seguir(i);$('equipo').append(f);coloca(p,LIBRE)});
 function coloca(p,d){const s=sitio(p,d);p.g.position.set(s.x,0,s.z);p.g.rotation.y=s.r;p.d=p.en=d;p.cola=[];p.papel.visible=false;p.apuro=false}
 function manda(p,d,para){
  const o=p.g.position; let x=o.x,z=o.z; const c=[], ir=(bx,bz)=>{c.push(...camino(x,z,bx,bz),[bx,bz]);x=bx;z=bz};
@@ -112,8 +112,8 @@ async function lee(){
   try{const r=await fetch(u,{headers:h,cache:'no-store'});if(!r.ok)continue;vivo=await r.json();vivoAl=Date.now();historia(vivo.historia);return}catch{}}
 const ahora=()=>GENTE.map((p,i)=>{
  const v=vivo?.agentes?.[p.id];
- if(v){const viejo=Date.now()-new Date(v.al)>54e5;return{on:!!v.on&&!viejo,w:txt(v.palabra,24)||'Trabajando',f:txt(v.detalle,60),falla:!!v.falla&&!viejo,para:v.para}}
- const u=AGENDA.find(u=>u.q===i&&((minuto-u.a)%1440+1440)%1440<u.d);return u?{on:true,w:u.w,f:'En su turno de las '+hhmm(u.a)}:{on:false}});
+ if(v){const viejo=Date.now()-new Date(v.al)>p.tope*6e4;return{on:!!v.on&&!viejo,w:txt(v.palabra,24)||'Trabajando',f:txt(v.detalle,60)||p.tarea,falla:!!v.falla&&!viejo,para:v.para}}
+ const u=AGENDA.find(u=>u.q===i&&((minuto-u.a)%1440+1440)%1440<u.d);return u?{on:true,w:u.w,f:p.tarea}:{on:false}});
 let repId=null,rep=[];
 function libres(turno){if(repId!==turno){repId=turno;rep=reparte(turno,((minuto%1440)+1440)%1440,GENTE.length)}return rep}
 function calcula(salto){
@@ -136,27 +136,31 @@ const salta=()=>calcula(true);
 const K=new MapControls(C,R.domElement);Object.assign(K,{enableDamping:true,dampingFactor:.09,zoomToCursor:true,zoomSpeed:1.1,minDistance:3.5,minPolarAngle:.2,maxPolarAngle:1.28,minAzimuthAngle:-.8,maxAzimuthAngle:.8});
 let foco=-1,vuelo=null,entero=50,nCuadro=0;const POL=.84;
 const dirDe=(pol,az=0)=>new T.Vector3(Math.sin(pol)*Math.sin(az),Math.cos(pol),Math.sin(pol)*Math.cos(az));
+const vertical=()=>innerWidth<innerHeight&&innerWidth<=700;let tocado=false,cerca=true,activo=-1;
+const sigueTurno=()=>{const i=estado.findIndex(e=>e.on||e.falla);if(i===activo)return;activo=i;if(vertical()&&cerca&&!tocado&&foco<0)general()}; // en el celular la vista va sola a quien trabaja
+
 function encuadre(){ // distancia para que entre toda la planta
- const w=innerWidth,h=innerHeight,arriba=70/h*2,abajo=(modo==='noche'?96:24)/h*2,alto=w<h?1:0,lx=alto?6.1:11.9,d=dirDe(POL),v=new T.Vector3(),tg=new T.Vector3(0,0,0);let a=8,b=260;
+ const w=innerWidth,h=innerHeight,arriba=70/h*2,mov=vertical(),pie=mov?165:0,abajo=(pie+(modo==='noche'?(h<500?66:96):h<500?8:24))/h*2,lx=mov&&cerca?5.9:11.9,d=dirDe(POL),v=new T.Vector3(),tg=new T.Vector3(0,0,0);let a=8,b=260;
  for(let n=0;n<26;n++){const m=(a+b)/2;let y0=9,y1=-9,x1=0;for(let r=0;r<4;r++){y0=9;y1=-9;x1=0;C.position.copy(tg).addScaledVector(d,m);C.lookAt(tg);C.updateMatrixWorld();for(const[x,y,z]of[[lx,-.3,7.9],[lx,0,-7],[lx,3.6,-7.1]]){v.set(x,y,z).project(C);x1=Math.max(x1,Math.abs(v.x));y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}tg.z-=((y0+y1)/2-(abajo-arriba)/2)*m*.22}
   if(x1>.955||y1-y0>2-arriba-abajo)a=m;else b=m}
+ if(mov&&cerca){const i=estado.findIndex(e=>e.on||e.falla);tg.x=i<0?0:Math.max(-5.6,Math.min(5.6,GENTE[i].dx))}
  return[tg.clone(),b]}
-function general(ya){foco=-1;const p=C.position.clone(),[tg,d]=encuadre();entero=d;K.maxDistance=d*2.7;C.position.copy(p);vuelo={tg,d,pol:POL,az:0};if(ya){K.target.copy(tg);C.position.copy(tg).addScaledVector(dirDe(POL),d);vuelo=null}}
+function general(ya){foco=-1;const p=C.position.clone(),[tg,d]=encuadre();entero=d;E.fog.near=Math.max(78,d+28);E.fog.far=E.fog.near+252;K.maxDistance=d*(vertical()&&cerca?4.5:2.7);C.position.copy(p);vuelo={tg,d,pol:POL,az:0};if(ya){K.target.copy(tg);C.position.copy(tg).addScaledVector(dirDe(POL),d);vuelo=null}}
 function seguir(i){if(foco===i)return general();foco=i;vuelo={tg:new T.Vector3(),d:Math.min(11,entero*.4),pol:1.0,az:.25}}
-const suelta=()=>{vuelo=null;foco=-1};
+const suelta=()=>{vuelo=null;foco=-1;tocado=true};
 function vuela(dt){if(foco>=0){const p=GENTE[foco].g.position;vuelo??={tg:new T.Vector3(),seg:1};vuelo.tg.set(p.x,.95,p.z)}
  if(vuelo){const k=1-Math.exp(-(vuelo.lento?1.5:4.5)*dt),s=new T.Spherical().setFromVector3(C.position.clone().sub(K.target));K.target.lerp(vuelo.tg,k);if(vuelo.d){s.radius+=(vuelo.d-s.radius)*k;s.phi+=(vuelo.pol-s.phi)*k;s.theta+=(vuelo.az-s.theta)*k}C.position.copy(K.target).add(new T.Vector3().setFromSpherical(s));if(foco<0&&K.target.distanceTo(vuelo.tg)<.01&&Math.abs(s.radius-vuelo.d)<.02)vuelo=null}
  K.update(dt);const t=K.target,x=Math.min(12,Math.max(-12,t.x)),z=Math.min(8,Math.max(-7,t.z));if(x!==t.x||z!==t.z){C.position.x+=x-t.x;C.position.z+=z-t.z;t.x=x;t.z=z}}
 K.addEventListener('start',suelta);R.domElement.addEventListener('wheel',suelta,{passive:true});
 const lupa=f=>{foco=-1;const s=new T.Spherical().setFromVector3(C.position.clone().sub(K.target));vuelo={tg:K.target.clone(),d:Math.min(K.maxDistance,Math.max(K.minDistance,(vuelo?.d||s.radius)*f)),pol:s.phi,az:s.theta}};
-$('mas').onclick=()=>lupa(.65);$('menos').onclick=()=>lupa(1.5);$('todo').onclick=()=>general();
+$('mas').onclick=()=>lupa(.65);$('menos').onclick=()=>lupa(1.5);$('todo').onclick=()=>{if(vertical()&&foco<0)cerca=!cerca;tocado=false;general()};
 const rayo=new T.Raycaster();R.domElement.addEventListener('dblclick',e=>{rayo.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2),C);const p=rayo.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),-.6),new T.Vector3());if(p){foco=-1;const s=new T.Spherical().setFromVector3(C.position.clone().sub(K.target));vuelo={tg:p,d:Math.max(5,s.radius*.45),pol:Math.min(1.05,s.phi+.1),az:s.theta}}});
 
 /* ---------- Controles ---------- */
 function pintaPista(){$('pista').innerHTML=TURNOS.map(u=>`<u style="left:${u.t0/DURA*100}%;width:${u.s/DURA*100}%"></u>`).join('')+'<em id="aguja"></em>';$('deque').textContent=propia?'Últimas 24 horas, tal como las avisó cada uno':'Noche del 30 al 31 de diciembre. Horas reales, pasos ilustrativos'}
 pintaPista();
 const ponModo=m=>{modo=m;repId=null;document.body.classList.toggle('rep',m==='noche');$('modo').textContent=m==='noche'?'Volver al vivo':'Ver repetición';salta();if(foco<0)general()};
-$('modo').onclick=()=>{tr=0;ponModo(modo==='noche'?'ahora':'noche')};
+$('modo').onclick=()=>{tr=0;tocado=false;foco=-1;ponModo(modo==='noche'?'ahora':'noche')};
 const arrastra=e=>{const r=$('pista').getBoundingClientRect();tr=Math.min(.999,Math.max(0,(e.clientX-r.left)/r.width))*DURA;salta()};
 $('pista').onpointerdown=e=>{$('pista').setPointerCapture(e.pointerId);arrastra(e)};$('pista').onpointermove=e=>{if(e.buttons)arrastra(e)};
 
@@ -188,16 +192,16 @@ function luces(dt,t){const d=luzDe(minuto),k=d<.5?d*2:(d-.5)*2,a=d<.5?NOC:TAR,b=
 /* ---------- Bucle ---------- */
 const v3=new T.Vector3();let ult=0,tp=-9,seg=-9;
 function carteles(){const w=innerWidth,h=innerHeight,l=GENTE.map(p=>{p.h.getWorldPosition(v3);v3.y+=.5;v3.project(C);const W=p.tag.offsetWidth,H=p.tag.offsetHeight;return{p,x:(v3.x+1)/2*w,y:(1-v3.y)/2*h,W,H,f:v3.z<1}}).sort((a,b)=>b.y-a.y);
- l.forEach((a,i)=>{for(let n=0;n<i;n++){const b=l[n];if(Math.abs(a.x-b.x)<(a.W+b.W)/2+4&&a.y>b.y-b.H-3&&a.y-a.H<b.y)a.y=b.y-b.H-4}a.p.tag.style.transform=`translate(${(a.x-a.W/2).toFixed(1)}px,${(a.y-a.H).toFixed(1)}px)`})}
+ l.forEach((a,i)=>{for(let n=0;n<i;n++){const b=l[n];if(Math.abs(a.x-b.x)<(a.W+b.W)/2+4&&a.y>b.y-b.H-3&&a.y-a.H<b.y)a.y=b.y-b.H-4}const fuera=a.x<-20||a.x>w+20;a.p.tag.style.visibility=fuera?'hidden':'';if(!fuera)a.x=Math.max(a.W/2+6,Math.min(w-a.W/2-6,a.x));a.p.tag.style.transform=`translate(${(a.x-a.W/2).toFixed(1)}px,${(a.y-a.H).toFixed(1)}px)`})}
 function cuadro(ms){const t=ms/1000,r=t-ult,dt=Math.min(.05,Math.max(0,r));ult=t;if(r<.5)mide(r);paso(t,dt);requestAnimationFrame(cuadro)}
 function paso(t,dt){
  if(modo==='noche'){tr+=dt;if(tr>=DURA){tr=0;salta()}$('aguja').style.left=tr/DURA*100+'%'}
- calcula();GENTE.forEach(p=>mueve(p,dt,t));sueltas(t,dt);luces(dt,t);if(t-tp>.1){tp=t;pantallas(t)}
- vuela(dt);nCuadro++;if(!window.__ciego)comp?comp.render(dt):R.render(E,C);
+ calcula();sigueTurno();GENTE.forEach(p=>mueve(p,dt,t));sueltas(t,dt);luces(dt,t);if(t-tp>.1){tp=t;pantallas(t)}
+ vuela(dt);document.body.classList.toggle('lejos',vertical()&&C.position.distanceTo(K.target)>(cerca?entero*1.6:entero*.75));nCuadro++;if(!window.__ciego)comp?comp.render(dt):R.render(E,C);
  if(t-seg>.2){seg=t;$('hora').textContent=hhmm(minuto);$('vivo').textContent=modo==='noche'?'Repetición':vivo?'En vivo':'Según horario';document.body.classList.toggle('envivo',!!vivo&&modo!=='noche');
   GENTE.forEach((p,i)=>{const e=estado[i],camina=!p.en,ac=p.en?.t==='accion'?POR[p.en.id]:null,mal=!!e.falla;
    p.tagT.textContent=mal?'Falló: '+(e.f||e.w||'algo'):camina?(p.papel.visible?'Entregando el trabajo':p.d.t==='mesa'?'Yendo a trabajar':'Dando una vuelta'):ac?ac.f:e.on?(e.f||e.w):'Terminando';
-   p.tag.className='tag'+(mal?' mal':e.on||p.papel.visible?' on':'')+(foco===i?' foco':'')})}
+   p.tag.className='tag'+(mal?' mal':e.on||p.papel.visible?' on':'')+(foco===i?' foco':'');p.filaT.textContent=p.tagT.textContent;p.fila.className=p.tag.className.slice(4)})}
  carteles()}
 tam();general(true);ponModo('ahora');general(true);if(!quieto){const f=vuelo,[tg,d]=[K.target.clone(),entero];C.position.copy(tg).addScaledVector(dirDe(1.02,-.42),d*2.5);vuelo={tg,d,pol:POL,az:0,lento:1}}
 lee();setInterval(()=>{if(!document.hidden)lee()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-vivoAl>75000)lee()});

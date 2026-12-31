@@ -1,10 +1,10 @@
 // Quién trabaja en la oficina. Para sumar a alguien: agregarlo acá y dibujarlo en ASPECTO (personajes.js).
 export const REPO='ezecarbajo3/oficina-popper';
 export const GENTE=[
- {id:'chicha',nombre:'Chicha',rol:'guionista',color:'#c9952f'},
- {id:'piky',nombre:'Piky',rol:'editor',color:'#5c8f8a'},
- {id:'rengo',nombre:'Rengo',rol:'calidad',color:'#a8624a'},
- {id:'negro',nombre:'Negro',rol:'cm',color:'#7d6b9e'},];
+ {id:'chicha',nombre:'Chicha',rol:'guionista',tarea:'Escribiendo los guiones',tope:120,color:'#c9952f'},
+ {id:'piky',nombre:'Piky',rol:'editor',tarea:'Editando los videos',tope:300,color:'#5c8f8a'},
+ {id:'rengo',nombre:'Rengo',rol:'calidad',tarea:'Revisando los videos',tope:180,color:'#a8624a'},
+ {id:'negro',nombre:'Negro',rol:'cm',tarea:'Contestando comentarios',tope:90,color:'#7d6b9e'},];
 
 // Horario diario (hora de Mar del Plata, en minutos desde las 0:00). Solo se usa si alguien todavía no avisó en vivo.
 export const AGENDA=[{q:0,a:1217,d:5,w:'Escribiendo'},{q:1,a:1331,d:47,w:'Editando'},{q:2,a:101,d:10,w:'Revisando'},{q:1,a:191,d:22,w:'Corrigiendo'},{q:2,a:341,d:7,w:'Publicando'},{q:3,a:583,d:4,w:'Leyendo comentarios'},{q:3,a:763,d:4,w:'Leyendo comentarios'},{q:3,a:1243,d:4,w:'Leyendo comentarios'}];
