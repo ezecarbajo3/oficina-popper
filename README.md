@@ -10,6 +10,7 @@ Se ve en https://ezecarbajo3.github.io/oficina-popper/
 - `personajes.js`: el dibujo de cada uno y lo que llevan en la mano.
 - `acciones.js`: lo que hacen cuando están libres.
 - `oficina.js`: movimiento, cámara, luces y lectura del estado.
+- `versiona.py`: correrlo antes de cada push, así nadie queda viendo una versión vieja.
 - `estado.py`: con esto avisa cada agente. Escribe `estado.json` en la rama `estado`.
 
 La página es pública: en los avisos nunca van clientes, mensajes, montos ni costos.

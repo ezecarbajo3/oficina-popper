@@ -204,7 +204,11 @@ function paso(t,dt){
    p.tag.className='tag'+(mal?' mal':e.on||p.papel.visible?' on':'')+(foco===i?' foco':'');p.filaT.textContent=p.tagT.textContent;p.fila.className=p.tag.className.slice(4)})}
  carteles()}
 tam();general(true);ponModo('ahora');general(true);if(!quieto){const f=vuelo,[tg,d]=[K.target.clone(),entero];C.position.copy(tg).addScaledVector(dirDe(1.02,-.42),d*2.5);vuelo={tg,d,pol:POL,az:0,lento:1}}
-lee();setInterval(()=>{if(!document.hidden)lee()},75000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-vivoAl>75000)lee()});
+lee();setInterval(()=>{if(!document.hidden)lee()},75000);
+// si se subió una versión nueva, la página se actualiza sola
+async function nueva(){if(!location.hostname.endsWith('github.io')||document.hidden)return;try{const v=(await(await fetch('./?'+Date.now(),{cache:'no-store'})).text()).match(/name="version" content="(\w+)"/)?.[1],yo=document.querySelector('meta[name=version]')?.content;if(v&&v!==yo&&sessionStorage.v!==v){sessionStorage.v=v;location.reload()}}catch{}}
+nueva();setInterval(nueva,180000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;nueva();if(Date.now()-vivoAl>75000)lee()});
 const abre=()=>{$('espera').remove();if(quieto){for(let i=0;i<40;i++)paso(i*.05,.05);setInterval(()=>{salta();for(let i=0;i<20;i++)paso(ult+=.05,.05)},5000)}else requestAnimationFrame(cuadro)};
 Promise.race([document.fonts?.ready,new Promise(r=>setTimeout(r,2500))]).then(abre);
 // Para probar desde la consola: __of.accion(0,'baile'), __of.libre(0), __of.vivo({...})
