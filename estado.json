@@ -1,11 +1,9 @@
 {
  "agentes": {
   "negro": {
-   "on": true,
-   "al": "2026-12-31T23:44:05Z",
-   "palabra": "Contestando",
-   "detalle": "Revisando comentarios de Instagram y TikTok",
-   "falla": false
+   "on": false,
+   "al": "2026-12-31T23:44:43Z",
+   "para": null
   },
   "chicha": {
    "on": false,
@@ -49,7 +47,9 @@
      "Contestando",
      "Revisando comentarios de Instagram y TikTok"
     ]
-   ]
+   ],
+   "b": "2026-12-31T23:44:43Z",
+   "para": null
   }
  ]
 }
