@@ -112,7 +112,9 @@ async function lee(){
   try{const r=await fetch(u,{headers:h,cache:'no-store'});if(!r.ok)continue;vivo=await r.json();vivoAl=Date.now();historia(vivo.historia);return}catch{}}
 const ahora=()=>GENTE.map((p,i)=>{
  const v=vivo?.agentes?.[p.id];
- if(v){const viejo=Date.now()-new Date(v.al)>p.tope*6e4;return{on:!!v.on&&!viejo,w:txt(v.palabra,24)||'Trabajando',f:txt(v.detalle,60)||p.tarea,falla:!!v.falla&&!viejo,para:v.para}}
+ if(v){const viejo=Date.now()-new Date(v.al)>p.tope*6e4;
+  // un turno puede durar segundos: se lo muestra trabajando al menos 4 minutos, así se llega a ver
+  const c=!v.on&&(vivo.historia??[]).findLast(u=>u.q===p.id);if(c&&Date.now()-new Date(c.a)<24e4)return{on:true,w:txt(c.pasos?.[0]?.[1],24)||'Trabajando',f:txt(c.pasos?.[0]?.[2],60)||p.tarea,falla:false};return{on:!!v.on&&!viejo,w:txt(v.palabra,24)||'Trabajando',f:txt(v.detalle,60)||p.tarea,falla:!!v.falla&&!viejo,para:v.para}}
  const u=AGENDA.find(u=>u.q===i&&((minuto-u.a)%1440+1440)%1440<u.d);return u?{on:true,w:u.w,f:p.tarea}:{on:false}});
 let repId=null,rep=[];
 function libres(turno){if(repId!==turno){repId=turno;rep=reparte(turno,((minuto%1440)+1440)%1440,GENTE.length)}return rep}
