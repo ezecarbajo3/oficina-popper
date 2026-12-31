@@ -6,11 +6,9 @@
    "para": null
   },
   "chicha": {
-   "on": true,
-   "al": "2026-12-31T23:20:26Z",
-   "palabra": "Escribiendo",
-   "detalle": "Buscando 6 historias para los videos de mañana",
-   "falla": false
+   "on": false,
+   "al": "2026-12-31T23:24:30Z",
+   "para": "piky"
   }
  },
  "historia": [
@@ -36,7 +34,9 @@
      "Escribiendo",
      "Buscando 6 historias para los videos de mañana"
     ]
-   ]
+   ],
+   "b": "2026-12-31T23:24:30Z",
+   "para": "piky"
   }
  ]
 }
