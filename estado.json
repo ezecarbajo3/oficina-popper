@@ -1,11 +1,9 @@
 {
  "agentes": {
   "negro": {
-   "on": true,
-   "al": "2026-12-31T14:24:20Z",
-   "palabra": "Probando",
-   "detalle": "Probando el aviso en vivo",
-   "falla": false
+   "on": false,
+   "al": "2026-12-31T14:24:22Z",
+   "para": null
   }
  },
  "historia": [
@@ -18,7 +16,9 @@
      "Probando",
      "Probando el aviso en vivo"
     ]
-   ]
+   ],
+   "b": "2026-12-31T14:24:22Z",
+   "para": null
   }
  ]
 }
