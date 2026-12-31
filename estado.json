@@ -1,9 +1,11 @@
 {
  "agentes": {
   "negro": {
-   "on": false,
-   "al": "2026-12-31T15:44:24Z",
-   "para": null
+   "on": true,
+   "al": "2026-12-31T23:44:05Z",
+   "palabra": "Contestando",
+   "detalle": "Revisando comentarios de Instagram y TikTok",
+   "falla": false
   },
   "chicha": {
    "on": false,
@@ -37,6 +39,17 @@
    ],
    "b": "2026-12-31T23:24:30Z",
    "para": "piky"
+  },
+  {
+   "q": "negro",
+   "a": "2026-12-31T23:44:05Z",
+   "pasos": [
+    [
+     "2026-12-31T23:44:05Z",
+     "Contestando",
+     "Revisando comentarios de Instagram y TikTok"
+    ]
+   ]
   }
  ]
 }
