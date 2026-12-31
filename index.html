@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="version" content="ea244339">
+<meta name="version" content="58c7064a">
 <title>Oficina Popper</title>
 <meta name="claude:search" content="Oficina animada en 3D de Numismática Popper en el último piso de una torre frente al mar, vista desde arriba. Cuatro personajes, Chicha, Piky, Rengo y Negro, trabajan en sus escritorios, se llevan los videos caminando y, cuando están libres, juegan al ping-pong, toman mate, cocinan o duermen. Se puede repetir la última noche, mover la cámara y acercarse a cada uno.">
 <link rel="icon" href="logo.jpg">
@@ -23,6 +23,8 @@ h1{font:600 17px/1.1 Cinzel,Georgia,serif;letter-spacing:.02em;margin:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 #modo{pointer-events:auto;min-height:44px;padding:0 18px;border-radius:22px;background:var(--pan);font-weight:600;font-size:14px}
+#der{display:flex;gap:8px;align-items:center;flex:none}
+#mirando{display:flex;align-items:center;gap:7px;height:44px;padding:0 15px;border-radius:22px;background:var(--pan);pointer-events:auto}#mirando[hidden]{display:none}#mirando b{font-size:15px;font-variant-numeric:tabular-nums}#mirando svg{width:19px;height:19px;fill:none;stroke:var(--oro);stroke-width:1.6}
 #zoom{position:fixed;z-index:3;right:22px;bottom:22px;display:grid;border-radius:22px;background:var(--pan);overflow:hidden}
 #zoom button{width:44px;height:44px;display:grid;place-items:center}
 #zoom svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -42,6 +44,7 @@ button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 #espera{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft);pointer-events:none}
 @media(max-width:700px),(max-height:500px){header{top:calc(10px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right))}#marca{gap:9px;padding:4px 16px 4px 5px}#marca img{width:34px;height:34px}h1{font-size:15px;white-space:nowrap}#modo{padding:0 15px}#mas,#menos{display:none!important}#zoom{right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom))}#noche{bottom:calc(10px + env(safe-area-inset-bottom))}.tag{padding:3px 8px 4px;max-width:150px}.tag b,.tag span{font-size:12px}}
 @media(max-width:700px) and (orientation:portrait){.tag b i{display:none}
+#der{position:relative}#mirando{position:absolute;right:0;top:calc(100% + 8px);height:34px;padding:0 12px}
 #equipo{position:fixed;z-index:3;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#d9d4ca;border-radius:16px;overflow:hidden}
 #equipo button{display:grid;align-content:center;background:var(--pan);height:68px;padding:6px 12px;text-align:left;line-height:1.25}
 .oscuro #equipo{background:#3a383a}#equipo b{font-size:14px}#equipo i{font-style:normal;font-weight:400;color:var(--soft)}#equipo span{font-size:13px;color:var(--soft);line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -50,12 +53,12 @@ button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 body.lejos .tag:not(.mal) span{display:none}
 #zoom{bottom:calc(159px + env(safe-area-inset-bottom))}#noche{left:16px;right:68px;bottom:calc(157px + env(safe-area-inset-bottom))}#deque{font-size:12px!important;border-radius:12px}}
 </style>
-<script type="importmap">{"imports":{"./acciones.js":"./acciones.js?v=4bed5562","./base.js":"./base.js?v=e392b975","./ciudad.js":"./ciudad.js?v=d077f0b0","./edificio.js":"./edificio.js?v=27a6d722","./gente.js":"./gente.js?v=de201e4f","./personajes.js":"./personajes.js?v=28e8dfbd","three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"./acciones.js":"./acciones.js?v=4bed5562","./base.js":"./base.js?v=e392b975","./ciudad.js":"./ciudad.js?v=d077f0b0","./edificio.js":"./edificio.js?v=27a6d722","./gente.js":"./gente.js?v=de201e4f","./mirando.js":"./mirando.js?v=b9c7da8b","./personajes.js":"./personajes.js?v=28e8dfbd","three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 </head><body>
 <div id="espera">Abriendo la oficina…</div>
-<header><div id="marca"><img alt="" src="logo.jpg"><div><h1>Oficina Popper</h1><p><span id="hora"></span> · <span id="vivo"></span></p></div></div><button id="modo">Ver repetición</button></header>
+<header><div id="marca"><img alt="" src="logo.jpg"><div><h1>Oficina Popper</h1><p><span id="hora"></span> · <span id="vivo"></span></p></div></div><div id="der"><div id="mirando" role="img" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1.8 10S4.8 4.6 10 4.6 18.2 10 18.2 10 15.2 15.4 10 15.4 1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.5"/></svg><b id="cuantos"></b></div><button id="modo">Ver repetición</button></div></header>
 <div id="noche"><div id="pista"></div><p id="deque"></p></div>
 <div id="equipo"></div>
 <div id="zoom"><button id="mas" aria-label="Acercar"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></button><button id="menos" aria-label="Alejar"><svg viewBox="0 0 18 18"><path d="M3 9h12"/></svg></button><button id="todo" aria-label="Ver toda la oficina"><svg viewBox="0 0 18 18"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4"/></svg></button></div>
-<script type="module" src="oficina.js?v=7338893a"></script>
+<script type="module" src="oficina.js?v=2784cb1c"></script>
 </body></html>
