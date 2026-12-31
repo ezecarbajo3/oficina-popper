@@ -4,10 +4,10 @@ export const GENTE=[
  {id:'chicha',nombre:'Chicha',rol:'guion',color:'#c9952f'},
  {id:'piky',nombre:'Piky',rol:'edición',color:'#5c8f8a'},
  {id:'rengo',nombre:'Rengo',rol:'revisión',color:'#a8624a'},
- {id:'negro',nombre:'Negro',rol:'mensajes',color:'#7d6b9e'},];
+ {id:'negro',nombre:'Negro',rol:'comentarios',color:'#7d6b9e'},];
 
 // Horario diario (hora de Mar del Plata, en minutos desde las 0:00). Solo se usa si alguien todavía no avisó en vivo.
-export const AGENDA=[{q:0,a:1217,d:5,w:'Escribiendo'},{q:1,a:1331,d:47,w:'Editando'},{q:2,a:101,d:10,w:'Revisando'},{q:1,a:191,d:22,w:'Corrigiendo'},{q:2,a:341,d:7,w:'Publicando'},{q:3,a:583,d:4,w:'Leyendo'},{q:3,a:1183,d:4,w:'Leyendo'}];
+export const AGENDA=[{q:0,a:1217,d:5,w:'Escribiendo'},{q:1,a:1331,d:47,w:'Editando'},{q:2,a:101,d:10,w:'Revisando'},{q:1,a:191,d:22,w:'Corrigiendo'},{q:2,a:341,d:7,w:'Publicando'},{q:3,a:583,d:4,w:'Leyendo comentarios'},{q:3,a:763,d:4,w:'Leyendo comentarios'},{q:3,a:1243,d:4,w:'Leyendo comentarios'}];
 
 // Noche de muestra: del 30 al 31/12/2026. Inicio y fin reales; pasos ilustrativos. Se usa hasta que haya historia propia.
 const n5=(w,t)=>[1,2,3,4,5].map(n=>[w,t.replace('#',n)]);

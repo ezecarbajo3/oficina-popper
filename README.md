@@ -6,6 +6,7 @@ Se ve en https://ezecarbajo3.github.io/oficina-popper/
 
 - `gente.js`: quiénes trabajan, sus roles y horarios. Para sumar a alguien se empieza por acá.
 - `edificio.js`: la planta y los muebles.
+- `ciudad.js`: la torre, los edificios de alrededor, la costa y el mar.
 - `personajes.js`: el dibujo de cada uno y lo que llevan en la mano.
 - `acciones.js`: lo que hacen cuando están libres.
 - `oficina.js`: movimiento, cámara, luces y lectura del estado.

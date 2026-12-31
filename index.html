@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Oficina Popper</title>
-<meta name="claude:search" content="Oficina animada en 3D de Numismática Popper de estilo minimalista, vista desde arriba. Cuatro personajes, Chicha, Piky, Rengo y Negro, trabajan en sus escritorios, se llevan los videos caminando y, cuando están libres, juegan al ping-pong, toman mate, cocinan o duermen. Se puede repetir la última noche, mover la cámara y acercarse a cada uno.">
+<meta name="claude:search" content="Oficina animada en 3D de Numismática Popper en el último piso de una torre frente al mar, vista desde arriba. Cuatro personajes, Chicha, Piky, Rengo y Negro, trabajan en sus escritorios, se llevan los videos caminando y, cuando están libres, juegan al ping-pong, toman mate, cocinan o duermen. Se puede repetir la última noche, mover la cámara y acercarse a cada uno.">
 <link rel="icon" href="logo.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Figtree:wght@400;600;700&display=swap">
 <style>
@@ -31,6 +31,7 @@ button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 #pista::before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--soft);opacity:.35}
 #pista u{position:absolute;top:12px;height:6px;border-radius:3px;background:var(--oro)}
 #pista em{position:absolute;top:6px;height:18px;width:2px;margin-left:-1px;background:var(--ink)}
+#deque{width:fit-content;margin:2px auto 0;padding:4px 12px;border-radius:99px;background:rgba(20,18,16,.72);color:#f3ece0!important}
 #noche p{margin:0;font-size:13px;color:var(--soft);text-align:center}
 .tag{position:fixed;z-index:1;left:0;top:0;display:grid;justify-items:start;background:var(--pan);border-radius:9px;padding:5px 10px 6px;text-align:left;line-height:1.2;will-change:transform;max-width:210px}
 .tag b{font-size:13px;font-weight:700}.tag span{font-size:13px;color:var(--soft)}
@@ -42,7 +43,7 @@ button:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 </head><body>
 <div id="espera">Abriendo la oficina…</div>
-<header><div id="marca"><img alt="" src="logo.jpg"><div><h1>Oficina Popper</h1><p><span id="hora"></span> · <span id="vivo"></span></p></div></div><button id="modo">Ver la noche</button></header>
+<header><div id="marca"><img alt="" src="logo.jpg"><div><h1>Oficina Popper</h1><p><span id="hora"></span> · <span id="vivo"></span></p></div></div><button id="modo">Ver repetición</button></header>
 <div id="noche"><div id="pista"></div><p id="deque"></p></div>
 <div id="zoom"><button id="mas" aria-label="Acercar"><svg viewBox="0 0 18 18"><path d="M9 3v12M3 9h12"/></svg></button><button id="menos" aria-label="Alejar"><svg viewBox="0 0 18 18"><path d="M3 9h12"/></svg></button><button id="todo" aria-label="Ver toda la oficina"><svg viewBox="0 0 18 18"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4"/></svg></button></div>
 <script type="module" src="oficina.js"></script>
