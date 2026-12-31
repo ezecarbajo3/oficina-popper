@@ -37,7 +37,7 @@ function sitio(p,d){if(d.t==='mesa'||d.id==='zzz')return{x:p.dx,z:-4.52,r:0,ac:[
 const TAM=1.14; // escala de los personajes
 const LIBRE={t:'accion',id:'zzz',k:0};
 GENTE.forEach((p,i)=>{p.i=i;p.cola=[];p.g.scale.setScalar(TAM);p.fase=i*2.3;p.v={};
- const tag=p.tag=document.createElement('button');tag.className='tag';tag.setAttribute('aria-label','Acercarse a '+p.nombre);tag.append(Object.assign(document.createElement('b'),{textContent:p.nombre}),p.tagT=document.createElement('span'));document.body.append(tag);tag.onclick=()=>seguir(i);coloca(p,LIBRE)});
+ const tag=p.tag=document.createElement('button');tag.className='tag';tag.setAttribute('aria-label','Acercarse a '+p.nombre);tag.append(Object.assign(document.createElement('b'),{innerHTML:p.nombre+' <i>('+p.rol+')</i>'}),p.tagT=document.createElement('span'));document.body.append(tag);tag.onclick=()=>seguir(i);coloca(p,LIBRE)});
 function coloca(p,d){const s=sitio(p,d);p.g.position.set(s.x,0,s.z);p.g.rotation.y=s.r;p.d=p.en=d;p.cola=[];p.papel.visible=false;p.apuro=false}
 function manda(p,d,para){
  const o=p.g.position; let x=o.x,z=o.z; const c=[], ir=(bx,bz)=>{c.push(...camino(x,z,bx,bz),[bx,bz]);x=bx;z=bz};
