@@ -1,11 +1,9 @@
 {
  "agentes": {
   "negro": {
-   "on": true,
-   "al": "2026-12-31T15:44:02Z",
-   "palabra": "Comentarios",
-   "detalle": "Revisando y contestando comentarios",
-   "falla": false
+   "on": false,
+   "al": "2026-12-31T15:44:24Z",
+   "para": null
   }
  },
  "historia": [
@@ -18,7 +16,9 @@
      "Comentarios",
      "Revisando y contestando comentarios"
     ]
-   ]
+   ],
+   "b": "2026-12-31T15:44:24Z",
+   "para": null
   }
  ]
 }
