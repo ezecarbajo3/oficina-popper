@@ -6,9 +6,11 @@
    "para": null
   },
   "chicha": {
-   "on": false,
-   "al": "2026-12-31T23:24:30Z",
-   "para": "piky"
+   "on": true,
+   "al": "2027-01-01T23:20:41Z",
+   "palabra": "Escribiendo",
+   "detalle": "Buscando y escribiendo los 6 guiones de mañana",
+   "falla": false
   },
   "piky": {
    "on": false,
@@ -138,6 +140,17 @@
    ],
    "b": "2027-01-01T15:44:35Z",
    "para": null
+  },
+  {
+   "q": "chicha",
+   "a": "2027-01-01T23:20:41Z",
+   "pasos": [
+    [
+     "2027-01-01T23:20:41Z",
+     "Escribiendo",
+     "Buscando y escribiendo los 6 guiones de mañana"
+    ]
+   ]
   }
  ]
 }
