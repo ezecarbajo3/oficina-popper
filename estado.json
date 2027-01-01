@@ -1,11 +1,9 @@
 {
  "agentes": {
   "negro": {
-   "on": true,
-   "al": "2027-01-01T23:43:52Z",
-   "palabra": "Comentarios",
-   "detalle": "Revisando los comentarios de Instagram y TikTok",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T23:44:38Z",
+   "para": null
   },
   "chicha": {
    "on": false,
@@ -163,7 +161,9 @@
      "Comentarios",
      "Revisando los comentarios de Instagram y TikTok"
     ]
-   ]
+   ],
+   "b": "2027-01-01T23:44:38Z",
+   "para": null
   }
  ]
 }
