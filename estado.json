@@ -1,11 +1,9 @@
 {
  "agentes": {
   "negro": {
-   "on": true,
-   "al": "2027-01-01T15:44:28Z",
-   "palabra": "Comentarios",
-   "detalle": "Contestando comentarios",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T15:44:35Z",
+   "para": null
   },
   "chicha": {
    "on": false,
@@ -137,7 +135,9 @@
      "Comentarios",
      "Contestando comentarios"
     ]
-   ]
+   ],
+   "b": "2027-01-01T15:44:35Z",
+   "para": null
   }
  ]
 }
