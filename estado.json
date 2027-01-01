@@ -16,11 +16,9 @@
    "para": "rengo"
   },
   "rengo": {
-   "on": true,
-   "al": "2027-01-01T08:42:05Z",
-   "palabra": "Mirada final",
-   "detalle": "Mirando y programando los 6 videos de hoy",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T08:46:31Z",
+   "para": "salida"
   }
  },
  "historia": [
@@ -111,7 +109,9 @@
      "Mirada final",
      "Mirando y programando los 6 videos de hoy"
     ]
-   ]
+   ],
+   "b": "2027-01-01T08:46:31Z",
+   "para": "salida"
   }
  ]
 }
