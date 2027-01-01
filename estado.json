@@ -14,6 +14,13 @@
    "on": false,
    "al": "2027-01-01T01:39:00Z",
    "para": "rengo"
+  },
+  "rengo": {
+   "on": true,
+   "al": "2027-01-01T04:43:25Z",
+   "palabra": "Revisando",
+   "detalle": "Mirando los 6 videos de hoy con ojo crítico",
+   "falla": false
   }
  },
  "historia": [
@@ -68,6 +75,17 @@
    ],
    "b": "2027-01-01T01:39:00Z",
    "para": "rengo"
+  },
+  {
+   "q": "rengo",
+   "a": "2027-01-01T04:43:25Z",
+   "pasos": [
+    [
+     "2027-01-01T04:43:25Z",
+     "Revisando",
+     "Mirando los 6 videos de hoy con ojo crítico"
+    ]
+   ]
   }
  ]
 }
