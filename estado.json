@@ -16,11 +16,9 @@
    "para": "rengo"
   },
   "rengo": {
-   "on": true,
-   "al": "2027-01-01T04:43:25Z",
-   "palabra": "Revisando",
-   "detalle": "Mirando los 6 videos de hoy con ojo crítico",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T04:48:20Z",
+   "para": "piky"
   }
  },
  "historia": [
@@ -85,7 +83,9 @@
      "Revisando",
      "Mirando los 6 videos de hoy con ojo crítico"
     ]
-   ]
+   ],
+   "b": "2027-01-01T04:48:20Z",
+   "para": "piky"
   }
  ]
 }
