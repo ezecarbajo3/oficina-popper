@@ -9,6 +9,13 @@
    "on": false,
    "al": "2026-12-31T23:24:30Z",
    "para": "piky"
+  },
+  "piky": {
+   "on": true,
+   "al": "2027-01-01T01:12:18Z",
+   "palabra": "Editando",
+   "detalle": "Editando los 6 videos de mañana",
+   "falla": false
   }
  },
  "historia": [
@@ -50,6 +57,17 @@
    ],
    "b": "2026-12-31T23:44:43Z",
    "para": null
+  },
+  {
+   "q": "piky",
+   "a": "2027-01-01T01:12:18Z",
+   "pasos": [
+    [
+     "2027-01-01T01:12:18Z",
+     "Editando",
+     "Editando los 6 videos de mañana"
+    ]
+   ]
   }
  ]
 }
