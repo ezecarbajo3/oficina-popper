@@ -6,11 +6,9 @@
    "para": null
   },
   "chicha": {
-   "on": true,
-   "al": "2027-01-01T23:20:41Z",
-   "palabra": "Escribiendo",
-   "detalle": "Buscando y escribiendo los 6 guiones de mañana",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T23:24:58Z",
+   "para": "piky"
   },
   "piky": {
    "on": false,
@@ -150,7 +148,9 @@
      "Escribiendo",
      "Buscando y escribiendo los 6 guiones de mañana"
     ]
-   ]
+   ],
+   "b": "2027-01-01T23:24:58Z",
+   "para": "piky"
   }
  ]
 }
