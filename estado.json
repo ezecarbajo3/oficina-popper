@@ -11,11 +11,9 @@
    "para": "piky"
   },
   "piky": {
-   "on": true,
-   "al": "2027-01-01T01:12:18Z",
-   "palabra": "Editando",
-   "detalle": "Editando los 6 videos de mañana",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T01:39:00Z",
+   "para": "rengo"
   }
  },
  "historia": [
@@ -67,7 +65,9 @@
      "Editando",
      "Editando los 6 videos de mañana"
     ]
-   ]
+   ],
+   "b": "2027-01-01T01:39:00Z",
+   "para": "rengo"
   }
  ]
 }
