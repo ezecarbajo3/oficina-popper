@@ -11,9 +11,11 @@
    "para": "piky"
   },
   "piky": {
-   "on": false,
-   "al": "2027-01-01T01:39:00Z",
-   "para": "rengo"
+   "on": true,
+   "al": "2027-01-01T06:11:44Z",
+   "palabra": "Corrigiendo",
+   "detalle": "Corrigiendo tres videos de hoy que pidió Rengo",
+   "falla": false
   },
   "rengo": {
    "on": false,
@@ -86,6 +88,17 @@
    ],
    "b": "2027-01-01T04:48:20Z",
    "para": "piky"
+  },
+  {
+   "q": "piky",
+   "a": "2027-01-01T06:11:44Z",
+   "pasos": [
+    [
+     "2027-01-01T06:11:44Z",
+     "Corrigiendo",
+     "Corrigiendo tres videos de hoy que pidió Rengo"
+    ]
+   ]
   }
  ]
 }
