@@ -11,11 +11,9 @@
    "para": "piky"
   },
   "piky": {
-   "on": true,
-   "al": "2027-01-01T06:11:44Z",
-   "palabra": "Corrigiendo",
-   "detalle": "Corrigiendo tres videos de hoy que pidió Rengo",
-   "falla": false
+   "on": false,
+   "al": "2027-01-01T06:22:41Z",
+   "para": "rengo"
   },
   "rengo": {
    "on": false,
@@ -98,7 +96,9 @@
      "Corrigiendo",
      "Corrigiendo tres videos de hoy que pidió Rengo"
     ]
-   ]
+   ],
+   "b": "2027-01-01T06:22:41Z",
+   "para": "rengo"
   }
  ]
 }
