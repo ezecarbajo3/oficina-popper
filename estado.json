@@ -16,9 +16,11 @@
    "para": "rengo"
   },
   "rengo": {
-   "on": false,
-   "al": "2027-01-02T04:53:18Z",
-   "para": "piky"
+   "on": true,
+   "al": "2027-01-02T08:42:45Z",
+   "palabra": "Revisando",
+   "detalle": "Última mirada y programar los 6 videos de hoy",
+   "falla": false
   }
  },
  "historia": [
@@ -203,6 +205,17 @@
    ],
    "b": "2027-01-02T06:16:42Z",
    "para": "rengo"
+  },
+  {
+   "q": "rengo",
+   "a": "2027-01-02T08:42:45Z",
+   "pasos": [
+    [
+     "2027-01-02T08:42:45Z",
+     "Revisando",
+     "Última mirada y programar los 6 videos de hoy"
+    ]
+   ]
   }
  ]
 }
