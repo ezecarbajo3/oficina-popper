@@ -11,9 +11,11 @@
    "para": "piky"
   },
   "piky": {
-   "on": false,
-   "al": "2027-01-01T06:22:41Z",
-   "para": "rengo"
+   "on": true,
+   "al": "2027-01-02T01:12:24Z",
+   "palabra": "Editando",
+   "detalle": "Editando los 6 videos de mañana",
+   "falla": false
   },
   "rengo": {
    "on": false,
@@ -164,6 +166,17 @@
    ],
    "b": "2027-01-01T23:44:38Z",
    "para": null
+  },
+  {
+   "q": "piky",
+   "a": "2027-01-02T01:12:24Z",
+   "pasos": [
+    [
+     "2027-01-02T01:12:24Z",
+     "Editando",
+     "Editando los 6 videos de mañana"
+    ]
+   ]
   }
  ]
 }
