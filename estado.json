@@ -11,11 +11,9 @@
    "para": "piky"
   },
   "piky": {
-   "on": true,
-   "al": "2027-01-02T06:11:57Z",
-   "palabra": "Corrigiendo",
-   "detalle": "Corrigiendo un título del video del casco",
-   "falla": false
+   "on": false,
+   "al": "2027-01-02T06:16:42Z",
+   "para": "rengo"
   },
   "rengo": {
    "on": false,
@@ -202,7 +200,9 @@
      "Corrigiendo",
      "Corrigiendo un título del video del casco"
     ]
-   ]
+   ],
+   "b": "2027-01-02T06:16:42Z",
+   "para": "rengo"
   }
  ]
 }
