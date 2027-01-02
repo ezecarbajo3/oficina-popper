@@ -16,9 +16,11 @@
    "para": "rengo"
   },
   "rengo": {
-   "on": false,
-   "al": "2027-01-01T08:46:31Z",
-   "para": "salida"
+   "on": true,
+   "al": "2027-01-02T04:43:59Z",
+   "palabra": "Revisando",
+   "detalle": "Mirando con lupa los 6 videos de hoy",
+   "falla": false
   }
  },
  "historia": [
@@ -177,6 +179,17 @@
    ],
    "b": "2027-01-02T01:45:28Z",
    "para": "rengo"
+  },
+  {
+   "q": "rengo",
+   "a": "2027-01-02T04:43:59Z",
+   "pasos": [
+    [
+     "2027-01-02T04:43:59Z",
+     "Revisando",
+     "Mirando con lupa los 6 videos de hoy"
+    ]
+   ]
   }
  ]
 }
