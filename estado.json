@@ -16,11 +16,9 @@
    "para": "rengo"
   },
   "rengo": {
-   "on": true,
-   "al": "2027-01-02T04:43:59Z",
-   "palabra": "Revisando",
-   "detalle": "Mirando con lupa los 6 videos de hoy",
-   "falla": false
+   "on": false,
+   "al": "2027-01-02T04:53:18Z",
+   "para": "piky"
   }
  },
  "historia": [
@@ -189,7 +187,9 @@
      "Revisando",
      "Mirando con lupa los 6 videos de hoy"
     ]
-   ]
+   ],
+   "b": "2027-01-02T04:53:18Z",
+   "para": "piky"
   }
  ]
 }
